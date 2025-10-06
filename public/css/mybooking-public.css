@@ -1,0 +1,671 @@
+/* MyBooking Public Styles */
+
+.mybooking-form-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.mybooking-form h3 {
+    margin-top: 0;
+    margin-bottom: 25px;
+    color: #333;
+    font-size: 24px;
+}
+
+/* Service Selection */
+.mybooking-services {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.mybooking-service-option {
+    cursor: pointer;
+    margin: 0;
+}
+
+.mybooking-service-option input[type="radio"] {
+    display: none;
+}
+
+.service-card {
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 20px;
+    transition: all 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.service-card:hover {
+    border-color: #3498db;
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.15);
+}
+
+.mybooking-service-option input[type="radio"]:checked + .service-card {
+    border-color: #3498db;
+    background-color: #f0f8ff;
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.25);
+}
+
+.service-color {
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    margin-bottom: 15px;
+}
+
+.service-info h4 {
+    margin: 0 0 10px 0;
+    color: #333;
+    font-size: 18px;
+}
+
+.service-info p {
+    color: #666;
+    margin: 0 0 15px 0;
+    font-size: 14px;
+}
+
+.service-meta {
+    display: flex;
+    gap: 15px;
+    font-size: 14px;
+    color: #777;
+    margin-top: auto;
+}
+
+/* Date & Time Selection */
+.mybooking-datetime {
+    margin-bottom: 30px;
+}
+
+.mybooking-date-picker {
+    margin-bottom: 30px;
+}
+
+.mybooking-date-picker label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* Calendar Wrapper */
+.mybooking-calendar-wrapper {
+    margin-bottom: 30px;
+}
+
+.mybooking-calendar-wrapper label {
+    display: block;
+    margin-bottom: 15px;
+    font-weight: 600;
+    font-size: 16px;
+    color: #333;
+}
+
+/* Custom Calendar */
+.mybooking-calendar {
+    max-width: 400px;
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.calendar-month-year {
+    font-size: 18px;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.calendar-nav {
+    background: #f8f9fa;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    color: #555;
+    transition: all 0.2s ease;
+}
+
+.calendar-nav:hover {
+    background: #3498db;
+    color: white;
+    border-color: #3498db;
+}
+
+.calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+.weekday {
+    text-align: center;
+    font-weight: 600;
+    font-size: 12px;
+    color: #7f8c8d;
+    padding: 8px 0;
+    text-transform: uppercase;
+}
+
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+}
+
+.calendar-day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+    position: relative;
+}
+
+.calendar-day:not(.empty):not(.past):not(.unavailable):hover {
+    background: #e8f4fd;
+    border-color: #3498db;
+}
+
+.calendar-day.empty {
+    cursor: default;
+    pointer-events: none;
+}
+
+.calendar-day.past {
+    color: #bdc3c7;
+    cursor: not-allowed;
+    background: #f8f9fa;
+}
+
+.calendar-day.available {
+    background: #d4edda;
+    color: #155724;
+    border-color: #c3e6cb;
+}
+
+.calendar-day.unavailable {
+    background: #f8d7da;
+    color: #721c24;
+    cursor: not-allowed;
+    position: relative;
+}
+
+.calendar-day.unavailable::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    background: #dc3545;
+    transform: translateY(-50%) rotate(-45deg);
+}
+
+.calendar-day.selected {
+    background: #3498db;
+    color: white;
+    border-color: #2980b9;
+    font-weight: 700;
+}
+
+.calendar-day.today {
+    border: 2px solid #f39c12;
+    font-weight: 600;
+}
+
+.calendar-day.today.selected {
+    border-color: #2980b9;
+}
+
+/* Legend */
+.date-picker-help {
+    margin-top: 15px;
+    padding: 12px 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.legend {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #555;
+}
+
+.legend-item .dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    border: 2px solid transparent;
+}
+
+.legend-item .dot.available {
+    background: #d4edda;
+    border-color: #c3e6cb;
+}
+
+.legend-item .dot.unavailable {
+    background: #f8d7da;
+    border-color: #f5c6cb;
+}
+
+.legend-item .dot.selected {
+    background: #3498db;
+    border-color: #2980b9;
+}
+
+/* Old date picker styles - keep for fallback */
+.mybooking-date-picker input[type="date"] {
+    width: 100%;
+    max-width: 300px;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.mybooking-date-picker input[type="date"]:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+.date-picker-help .help-icon {
+    margin-right: 5px;
+}
+
+.date-picker-help .help-text {
+    font-style: italic;
+}
+
+.mybooking-time-slots label {
+    display: block;
+    margin-bottom: 15px;
+    font-weight: 600;
+    color: #333;
+}
+
+.time-slots-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 10px;
+}
+
+.time-slot {
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: white;
+}
+
+.time-slot:hover {
+    border-color: #3498db;
+    background: #f0f8ff;
+}
+
+.time-slot.selected {
+    border-color: #3498db;
+    background: #3498db;
+    color: white;
+    font-weight: 600;
+}
+
+.time-slot.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    background: #f5f5f5;
+}
+
+.select-date-first {
+    text-align: center;
+    color: #999;
+    padding: 20px;
+    grid-column: 1 / -1;
+}
+
+.date-unavailable {
+    text-align: center;
+    color: #d00;
+    padding: 20px;
+    grid-column: 1 / -1;
+    background: #ffe0e0;
+    border-radius: 6px;
+    border: 2px solid #d00;
+    font-weight: 600;
+}
+
+.no-slots {
+    text-align: center;
+    color: #d63638;
+    padding: 20px;
+    grid-column: 1 / -1;
+    background: #f8d7da;
+    border-radius: 6px;
+    border: 2px solid #d63638;
+}
+
+.error {
+    text-align: center;
+    color: #d63638;
+    padding: 20px;
+    grid-column: 1 / -1;
+    background: #f8d7da;
+    border-radius: 6px;
+}
+
+/* Date picker visual feedback */
+#booking_date.date-unavailable {
+    border-color: #d00 !important;
+    background: #ffe0e0 !important;
+}
+
+#booking_date.date-available {
+    border-color: #00a32a !important;
+}
+
+.loading-dates {
+    text-align: center;
+    color: #666;
+    padding: 10px;
+    font-size: 13px;
+    font-style: italic;
+}
+
+/* Form Fields */
+.mybooking-form-fields {
+    margin-bottom: 30px;
+}
+
+.mybooking-field {
+    margin-bottom: 20px;
+}
+
+.mybooking-field label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+}
+
+.mybooking-field input[type="text"],
+.mybooking-field input[type="email"],
+.mybooking-field input[type="tel"],
+.mybooking-field textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    font-size: 16px;
+    transition: border-color 0.2s;
+}
+
+.mybooking-field input:focus,
+.mybooking-field textarea:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+/* Booking Summary */
+.mybooking-summary {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.mybooking-summary h4 {
+    margin-top: 0;
+    color: #333;
+}
+
+#booking-summary p {
+    margin: 8px 0;
+    color: #555;
+}
+
+/* Navigation Buttons */
+.mybooking-nav {
+    display: flex;
+    gap: 15px;
+    justify-content: space-between;
+}
+
+.mybooking-btn {
+    padding: 12px 30px;
+    background: #3498db;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.mybooking-btn:hover:not(:disabled) {
+    background: #2980b9;
+    transform: translateY(-1px);
+}
+
+.mybooking-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.mybooking-btn.mybooking-back {
+    background: #95a5a6;
+}
+
+.mybooking-btn.mybooking-back:hover {
+    background: #7f8c8d;
+}
+
+/* Success Screen */
+.mybooking-success {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.success-icon {
+    width: 80px;
+    height: 80px;
+    background: #00a32a;
+    color: white;
+    font-size: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
+.mybooking-success h3 {
+    color: #00a32a;
+    margin-bottom: 15px;
+}
+
+.calendar-links {
+    margin: 30px 0;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.calendar-links h4 {
+    margin-top: 0;
+}
+
+.calendar-link {
+    display: inline-block;
+    margin: 5px;
+    padding: 10px 20px;
+    background: white;
+    border: 2px solid #3498db;
+    border-radius: 6px;
+    color: #3498db;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.calendar-link:hover {
+    background: #3498db;
+    color: white;
+}
+
+/* Loading State */
+.mybooking-loading {
+    text-align: center;
+    padding: 40px;
+}
+
+.spinner {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #3498db;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* My Bookings */
+.mybooking-my-bookings {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.mybooking-bookings-list {
+    display: grid;
+    gap: 20px;
+}
+
+.booking-card {
+    background: white;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 20px;
+    transition: box-shadow 0.2s;
+}
+
+.booking-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.booking-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.booking-header h4 {
+    margin: 0;
+    color: #333;
+}
+
+.booking-status {
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.booking-status.status-pending {
+    background: #fef3cd;
+    color: #856404;
+}
+
+.booking-status.status-approved {
+    background: #d1ecf1;
+    color: #0c5460;
+}
+
+.booking-status.status-cancelled {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.booking-status.status-completed {
+    background: #d4edda;
+    color: #155724;
+}
+
+.booking-details p {
+    margin: 8px 0;
+    color: #555;
+}
+
+.booking-created {
+    color: #999 !important;
+    font-size: 14px;
+    margin-top: 15px !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .mybooking-services {
+        grid-template-columns: 1fr;
+    }
+    
+    .time-slots-grid {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    }
+    
+    .mybooking-nav {
+        flex-direction: column;
+    }
+    
+    .mybooking-btn {
+        width: 100%;
+    }
+}
